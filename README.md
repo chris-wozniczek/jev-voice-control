@@ -173,11 +173,12 @@ This repository doubles as a Homebrew tap (see `Casks/jev-voice.rb`):
 
 ```sh
 brew tap chris-wozniczek/jev-voice https://github.com/chris-wozniczek/jev-voice-control
+brew trust chris-wozniczek/jev-voice
 brew install --cask jev-voice
 ```
 
-Homebrew 7+ refuses untrusted third-party taps; if prompted, run
-`brew trust chris-wozniczek/jev-voice` first.
+Homebrew 7+ refuses untrusted third-party taps, hence the `brew trust` line
+(older Homebrew can skip it).
 
 Releases are produced by `.github/workflows/release.yml`: bump
 `CFBundleShortVersionString` in `Info.plist`, push a matching `vX.Y.Z` tag, and

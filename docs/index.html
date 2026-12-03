@@ -325,9 +325,10 @@ goal_reached → 0.08</code></pre>
           <div class="card">
             <h3>Install</h3>
             <pre><code>brew tap chris-wozniczek/jev-voice https://github.com/chris-wozniczek/jev-voice-control
+brew trust chris-wozniczek/jev-voice
 brew install --cask jev-voice
 open "/Applications/Jev Voice.app"</code></pre>
-            <p style="margin-top:12px">Homebrew 7+ may ask you to <code>brew trust chris-wozniczek/jev-voice</code> first. Then paste your TypeSafe API key in the popover's Settings (gear icon). macOS 26 is recommended for the streaming speech engine; older macOS falls back to the classic Apple recognizer or Whisper.</p>
+            <p style="margin-top:12px">Homebrew 7+ refuses untrusted third-party taps, hence the <code>brew trust</code> line (older Homebrew can skip it). Then paste your TypeSafe API key in the popover's Settings (gear icon). macOS 26 is recommended for the streaming speech engine; older macOS falls back to the classic Apple recognizer or Whisper.</p>
             <h3 style="margin-top:22px">Build from source</h3>
             <pre><code>make app    # build/Jev Voice.app (ad-hoc signed)
 make test   # 200+ unit tests on the pure logic
